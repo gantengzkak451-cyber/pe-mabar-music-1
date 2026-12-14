@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 const {
@@ -86,7 +87,7 @@ function createNowPlayingEmbed(player, track) {
 
   const embed = new EmbedBuilder()
     .setColor(0x168BFF)
-    .setTitle("🎧 PE MABAR MUSIC • NOW PLAYING")
+    .setTitle("🎧 PE MABAR MUSIC 1 • NOW PLAYING")
     .setDescription(description)
     .addFields(
       {
@@ -106,15 +107,14 @@ function createNowPlayingEmbed(player, track) {
       }
     )
     .setFooter({
-      text: "PE MABAR MUSIC • BLUE EDITION"
+      text: "PE MABAR MUSIC 1 • BLUE EDITION"
     })
     .setTimestamp();
 
   if (!isStream && duration > 0) {
     embed.addFields({
       name: "🔵 PROGRESS",
-      value:
-        `\`${formatTime(position)}\` ${makeProgressBar(position, duration)} \`${formatTime(duration)}\``
+      value: `\`${formatTime(position)}\` ${makeProgressBar(position, duration)} \`${formatTime(duration)}\``
     });
   }
 
@@ -371,7 +371,7 @@ client.lavalink = new LavalinkManager({
 
   client: {
     id: process.env.CLIENT_ID,
-    username: "PE MABAR MUSIC"
+    username: "PE MABAR MUSIC 1"
   },
 
   autoSkip: true,
@@ -672,36 +672,20 @@ client.on("interactionCreate", async interaction => {
       });
     }
 
-    // ---------------------------------
-    // PAUSE
-    // ---------------------------------
-
     if (name === "pause") {
       await player.pause();
       return interaction.reply("⏸️ Musik dijeda!");
     }
-
-    // ---------------------------------
-    // RESUME
-    // ---------------------------------
 
     if (name === "resume") {
       await player.resume();
       return interaction.reply("▶️ Musik dilanjutkan!");
     }
 
-    // ---------------------------------
-    // SKIP
-    // ---------------------------------
-
     if (name === "skip") {
       await player.skip();
       return interaction.reply("⏭️ Lagu dilewati!");
     }
-
-    // ---------------------------------
-    // STOP
-    // ---------------------------------
 
     if (name === "stop") {
       await player.stopPlaying();
@@ -710,10 +694,6 @@ client.on("interactionCreate", async interaction => {
         "⏹️ Musik dihentikan dan antrean dikosongkan!"
       );
     }
-
-    // ---------------------------------
-    // VOLUME
-    // ---------------------------------
 
     if (name === "volume") {
       const volume = interaction.options.getInteger("angka");
@@ -724,10 +704,6 @@ client.on("interactionCreate", async interaction => {
         `🔊 Volume diatur ke ${volume}%`
       );
     }
-
-    // ---------------------------------
-    // QUEUE
-    // ---------------------------------
 
     if (name === "queue") {
       const current = player.queue.current;
@@ -756,10 +732,6 @@ client.on("interactionCreate", async interaction => {
       return interaction.reply(message);
     }
 
-    // ---------------------------------
-    // LEAVE
-    // ---------------------------------
-
     if (name === "leave") {
       await player.destroy();
 
@@ -767,10 +739,6 @@ client.on("interactionCreate", async interaction => {
         "👋 Bot sudah keluar dari voice channel!"
       );
     }
-
-    // ---------------------------------
-    // LOOP
-    // ---------------------------------
 
     if (name === "loop") {
       const mode = interaction.options.getString("mode");
@@ -787,10 +755,6 @@ client.on("interactionCreate", async interaction => {
         `🔁 ${messages[mode]}`
       );
     }
-
-    // ---------------------------------
-    // AUTOPLAY
-    // ---------------------------------
 
     if (name === "autoplay") {
       const status = interaction.options.getBoolean("status");
@@ -822,10 +786,10 @@ client.on("interactionCreate", async interaction => {
 });
 
 // =====================================
-// PREFIX COMMAND: pm!
+// PREFIX COMMAND: pm1!
 // =====================================
 
-const PREFIX = "pm!";
+const PREFIX = "pm1!";
 
 function getQueueTracks(player) {
   return player?.queue?.tracks || [];
@@ -867,7 +831,7 @@ async function prefixPlay(message, query) {
 
   if (!query) {
     return message.reply(
-      "Contoh: `pm!p Faded Alan Walker` atau `pm!p <link playlist YouTube>`"
+      "Contoh: `pm1!p Faded Alan Walker` atau `pm1!p <link playlist YouTube>`"
     );
   }
 
@@ -962,59 +926,59 @@ client.on("messageCreate", async message => {
     if (["help", "h", "commands"].includes(command)) {
       const help = new EmbedBuilder()
         .setColor(0x168BFF)
-        .setTitle("🎧 PE MABAR MUSIC • PREFIX COMMANDS")
+        .setTitle("🎧 PE MABAR MUSIC 1 • PREFIX COMMANDS")
         .setDescription(
-          "Gunakan prefix **pm!** untuk menjalankan perintah."
+          "Gunakan prefix **pm1!** untuk menjalankan perintah."
         )
         .addFields(
           {
             name: "🎵 Putar",
             value:
-              "`pm!p <judul/link>`\n" +
-              "`pm!play <judul/link>`\n" +
-              "`pm!search <judul>`\n" +
-              "`pm!playlist <link>`\n" +
-              "`pm!album <link>`",
+              "`pm1!p <judul/link>\`\n" +
+              "`pm1!play <judul/link>`\n" +
+              "`pm1!search <judul>`\n" +
+              "`pm1!playlist <link>`\n" +
+              "`pm1!album <link>`",
             inline: false
           },
           {
             name: "🎛️ Kontrol",
             value:
-              "`pm!pause`\n" +
-              "`pm!resume`\n" +
-              "`pm!skip`\n" +
-              "`pm!stop`\n" +
-              "`pm!leave`\n" +
-              "`pm!volume <1-100>`",
+              "`pm1!pause`\n" +
+              "`pm1!resume`\n" +
+              "`pm1!skip`\n" +
+              "`pm1!stop`\n" +
+              "`pm1!leave`\n" +
+              "`pm1!volume <1-100>`",
             inline: false
           },
           {
             name: "📃 Antrean",
             value:
-              "`pm!queue` / `pm!q`\n" +
-              "`pm!remove <nomor>`\n" +
-              "`pm!clear`\n" +
-              "`pm!shuffle`\n" +
-              "`pm!move <asal> <tujuan>`",
+              "`pm1!queue` / `pm1!q`\n" +
+              "`pm1!remove <nomor>`\n" +
+              "`pm1!clear`\n" +
+              "`pm1!shuffle`\n" +
+              "`pm1!move <asal> <tujuan>`",
             inline: false
           },
           {
             name: "🔁 Pengaturan",
             value:
-              "`pm!loop off/track/queue`\n" +
-              "`pm!autoplay on/off`",
+              "`pm1!loop off/track/queue`\n" +
+              "`pm1!autoplay on/off`",
             inline: false
           },
           {
             name: "ℹ️ Info",
             value:
-              "`pm!np` / `pm!nowplaying`\n" +
-              "`pm!help`",
+              "`pm1!np` / `pm1!nowplaying`\n" +
+              "`pm1!help`",
             inline: false
           }
         )
         .setFooter({
-          text: "PE MABAR MUSIC • BLUE EDITION"
+          text: "PE MABAR MUSIC 1 • BLUE EDITION"
         });
 
       return message.reply({
@@ -1037,7 +1001,7 @@ client.on("messageCreate", async message => {
     if (command === "search") {
       if (!args) {
         return message.reply(
-          "Contoh: `pm!search Faded Alan Walker`"
+          "Contoh: `pm1!search Faded Alan Walker`"
         );
       }
 
@@ -1045,7 +1009,7 @@ client.on("messageCreate", async message => {
 
       if (!player) {
         return message.reply(
-          "Mulai sesi musik dulu dengan `pm!p <judul lagu>`, lalu gunakan pencarian."
+          "Mulai sesi musik dulu dengan `pm1!p <judul lagu>`, lalu gunakan pencarian."
         );
       }
 
@@ -1065,7 +1029,7 @@ client.on("messageCreate", async message => {
         .join("\n");
 
       return message.reply(
-        `🔎 **Hasil pencarian:**\n${list}\n\nUntuk memutar, gunakan \`pm!p <judul>\`.`
+        `🔎 **Hasil pencarian:**\n${list}\n\nUntuk memutar, gunakan \`pm1!p <judul>\`.`
       );
     }
 
@@ -1077,12 +1041,12 @@ client.on("messageCreate", async message => {
 
     if (!player) {
       return message.reply(
-        "Belum ada sesi musik. Gunakan `pm!p <judul lagu>` dulu."
+        "Belum ada sesi musik. Gunakan `pm1!p <judul lagu>` dulu."
       );
     }
 
     // ---------------------------------
-    // PAUSE
+    // PAUSE / RESUME / SKIP / STOP
     // ---------------------------------
 
     if (command === "pause") {
@@ -1090,27 +1054,15 @@ client.on("messageCreate", async message => {
       return message.reply("⏸️ Musik dijeda!");
     }
 
-    // ---------------------------------
-    // RESUME
-    // ---------------------------------
-
     if (command === "resume") {
       await player.resume();
       return message.reply("▶️ Musik dilanjutkan!");
     }
 
-    // ---------------------------------
-    // SKIP
-    // ---------------------------------
-
     if (command === "skip") {
       await player.skip();
       return message.reply("⏭️ Lagu dilewati!");
     }
-
-    // ---------------------------------
-    // STOP
-    // ---------------------------------
 
     if (command === "stop") {
       await player.stopPlaying();
@@ -1145,7 +1097,7 @@ client.on("messageCreate", async message => {
         volume > 100
       ) {
         return message.reply(
-          "Masukkan volume 1–100. Contoh: `pm!volume 50`"
+          "Masukkan volume 1–100. Contoh: `pm1!volume 50`"
         );
       }
 
@@ -1196,7 +1148,7 @@ client.on("messageCreate", async message => {
 
       if (!["off", "track", "queue"].includes(mode)) {
         return message.reply(
-          "Gunakan: `pm!loop off`, `pm!loop track`, atau `pm!loop queue`"
+          "Gunakan: `pm1!loop off`, `pm1!loop track`, atau `pm1!loop queue`"
         );
       }
 
@@ -1222,7 +1174,7 @@ client.on("messageCreate", async message => {
 
       if (!["on", "off"].includes(status)) {
         return message.reply(
-          "Gunakan: `pm!autoplay on` atau `pm!autoplay off`"
+          "Gunakan: `pm1!autoplay on` atau `pm1!autoplay off`"
         );
       }
 
@@ -1251,7 +1203,7 @@ client.on("messageCreate", async message => {
         index >= tracks.length
       ) {
         return message.reply(
-          "Nomor antrean tidak valid. Cek dengan `pm!queue`."
+          "Nomor antrean tidak valid. Cek dengan `pm1!queue`."
         );
       }
 
@@ -1325,7 +1277,7 @@ client.on("messageCreate", async message => {
         to >= tracks.length
       ) {
         return message.reply(
-          "Format: `pm!move <nomor asal> <nomor tujuan>`"
+          "Format: `pm1!move <nomor asal> <nomor tujuan>`"
         );
       }
 
